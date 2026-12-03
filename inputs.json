@@ -1,0 +1,185 @@
+{
+  "panels": [
+    {
+      "id": "x1",
+      "name": "D",
+      "kind": "paint",
+      "face": "south",
+      "ticket": "P",
+      "deviceRevision": 2,
+      "at": 7
+    },
+    {
+      "id": "x2",
+      "name": "D",
+      "kind": "ack",
+      "ticket": "Q",
+      "deviceRevision": 2,
+      "at": 9
+    },
+    {
+      "id": "x3",
+      "name": "D",
+      "kind": "paint",
+      "face": "north",
+      "ticket": "P",
+      "deviceRevision": 1,
+      "at": 10
+    }
+  ],
+  "tickets": [
+    {
+      "id": "P",
+      "zone": "south",
+      "comparableStations": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "Q",
+      "zone": "south",
+      "private": true,
+      "comparableStations": [
+        "C"
+      ]
+    },
+    {
+      "id": "R",
+      "zone": "north",
+      "comparableStations": [
+        "B"
+      ]
+    },
+    {
+      "id": "S",
+      "zone": "south",
+      "party": [
+        "guest",
+        "assistant"
+      ],
+      "comparableStations": [
+        "A",
+        "C"
+      ],
+      "split": false
+    }
+  ],
+  "roster": [
+    {
+      "ticket": "P",
+      "station": "A",
+      "until": 10,
+      "status": "promised"
+    },
+    {
+      "ticket": "Q",
+      "station": "C",
+      "until": 14,
+      "status": "promised"
+    },
+    {
+      "ticket": "R",
+      "station": "B",
+      "until": 10,
+      "status": "promised"
+    },
+    {
+      "ticket": "S",
+      "station": "A",
+      "until": 16,
+      "status": "published"
+    },
+    {
+      "ticket": "P",
+      "station": "A",
+      "nextSlot": 14,
+      "status": "available"
+    }
+  ],
+  "manual": [
+    {
+      "id": "a1",
+      "ticket": "Q",
+      "kind": "acknowledged",
+      "at": 10
+    }
+  ],
+  "counter": [
+    {
+      "id": "c1",
+      "ticket": "P",
+      "station": "B",
+      "kind": "arrived",
+      "at": 12
+    },
+    {
+      "id": "c2",
+      "ticket": "R",
+      "station": "B",
+      "kind": "arrived",
+      "at": 9
+    },
+    {
+      "id": "c3",
+      "ticket": "R",
+      "station": "B",
+      "kind": "completed",
+      "at": 16
+    }
+  ],
+  "stations": [
+    {
+      "id": "A",
+      "slots": [
+        14,
+        18
+      ],
+      "assistant": true
+    },
+    {
+      "id": "B",
+      "slots": [
+        16,
+        20
+      ],
+      "assistant": false
+    },
+    {
+      "id": "C",
+      "slots": [
+        14,
+        18
+      ],
+      "assistant": true
+    }
+  ],
+  "panelMounts": [
+    {
+      "name": "D",
+      "deviceRevision": 2,
+      "faces": [
+        "south",
+        "north"
+      ],
+      "fromAt": 6
+    }
+  ],
+  "permissions": [
+    {
+      "desk": "a",
+      "tickets": [
+        "P",
+        "S"
+      ],
+      "at": 6
+    },
+    {
+      "desk": "b",
+      "tickets": [
+        "R"
+      ],
+      "at": 6
+    }
+  ]
+}
