@@ -1,0 +1,33 @@
+{
+  "panels": [
+    { "id": "y1", "name": "K", "kind": "paint", "face": "east", "ticket": "T1", "deviceRevision": 1, "at": 5 },
+    { "id": "y2", "name": "K", "kind": "ack", "ticket": "T2", "deviceRevision": 1, "at": 6 },
+    { "id": "y3", "name": "K", "kind": "paint", "face": "west", "ticket": "T1", "deviceRevision": 2, "at": 11 }
+  ],
+  "tickets": [
+    { "id": "T1", "zone": "east", "comparableStations": ["X", "Y"] },
+    { "id": "T2", "zone": "east", "private": true, "comparableStations": ["X"] },
+    { "id": "T3", "zone": "west", "party": ["guest", "assistant"], "comparableStations": ["X", "Y"], "split": false },
+    { "id": "T4", "zone": "west", "party": ["guest", "assistant"], "comparableStations": ["Y"], "split": true }
+  ],
+  "roster": [
+    { "ticket": "T1", "station": "X", "until": 8, "status": "promised" },
+    { "ticket": "T4", "station": "Y", "until": 18, "status": "published" }
+  ],
+  "manual": [
+    { "id": "m1", "ticket": "T2", "kind": "acknowledged", "at": 7 }
+  ],
+  "counter": [],
+  "stations": [
+    { "id": "X", "slots": [8, 12, 16], "assistant": true },
+    { "id": "Y", "slots": [12, 16, 20], "assistant": true }
+  ],
+  "panelMounts": [
+    { "name": "K", "deviceRevision": 1, "faces": ["east", "west"], "fromAt": 1 },
+    { "name": "K", "deviceRevision": 2, "faces": ["west"], "fromAt": 10 }
+  ],
+  "permissions": [
+    { "desk": "east-1", "tickets": ["T1", "T2", "T3"], "at": 2 },
+    { "desk": "west-1", "tickets": ["T4"], "at": 2 }
+  ]
+}

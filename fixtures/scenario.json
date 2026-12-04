@@ -1,0 +1,24 @@
+{
+  "steps": [
+    { "id": "issue-new", "command": "issueTicket", "at": 1, "ticket": "N1", "zone": "south", "comparableStations": ["A", "B"] },
+    { "id": "push-screen", "command": "requestScreen", "at": 2, "ticket": "N1", "station": "A", "id": "n1-push" },
+    { "id": "paint-ok", "command": "paintScreen", "at": 7, "ticket": "N1", "panel": "D", "face": "south", "deviceRevision": 2, "id": "n1-paint" },
+
+    { "id": "assist-verify-a", "command": "verifyDevice", "at": 7, "station": "A", "id": "dev-a" },
+    { "id": "assist-staff-a", "command": "staffCheckIn", "at": 7, "station": "A", "id": "staff-a" },
+    { "id": "book-s", "command": "bookSlot", "at": 8, "ticket": "S", "station": "A", "slot": 18, "id": "s-book" },
+
+    { "id": "p-hold", "command": "holdNextSlot", "at": 11, "ticket": "P", "station": "A", "slot": 18, "id": "p-hold-2" },
+    { "id": "p-offer-a", "command": "offerRecovery", "at": 13, "ticket": "P", "station": "A", "option": "hold-original", "id": "p-offer" },
+    { "id": "p-accept-a", "command": "acceptRecovery", "at": 13, "ticket": "P", "option": "hold-original", "id": "p-accept" },
+
+    { "id": "q-manual", "command": "notifyManual", "at": 12, "ticket": "Q", "kind": "acknowledged", "id": "q-manual-2" },
+
+    { "id": "u-issue", "command": "issueTicket", "at": 1, "ticket": "U1", "zone": "north", "comparableStations": ["B"] },
+    { "id": "u-push", "command": "requestScreen", "at": 3, "ticket": "U1", "station": "B", "id": "u-push" },
+    { "id": "u-reinstate", "command": "reinstate", "at": 22, "ticket": "U1", "id": "u-rein" },
+    { "id": "grant-b-u", "command": "grantPermission", "at": 22, "desk": "b", "tickets": ["U1"], "id": "perm-b-u" },
+    { "id": "u-retry-manual", "command": "retryCall", "at": 23, "ticket": "U1", "channel": "manual", "station": "B", "desk": "b", "id": "u-retry" },
+    { "id": "u-book", "command": "bookSlot", "at": 24, "ticket": "U1", "station": "B", "slot": 20, "id": "u-book" }
+  ]
+}
